@@ -1,0 +1,597 @@
+{
+  "task_name": "loan_analytics_prediction",
+  "target_name": "claimed_vs_not_claimed",
+  "model_type": "loan_analytics_classifier",
+  "task_kind": "binary",
+  "best_model": "lightgbm",
+  "training_status": "diagnostic_only",
+  "classes": [
+    "not_claimed",
+    "claimed"
+  ],
+  "positive_label": "claimed",
+  "adverse_labels": [
+    "claimed"
+  ],
+  "required_columns": [
+    "borrower_type",
+    "guarantee_product",
+    "currency",
+    "loan_amount",
+    "guarantee_amount",
+    "guarantee_ratio",
+    "guarantee_tenure_months",
+    "annual_turnover",
+    "total_asset",
+    "staff_count",
+    "business_sector",
+    "business_type"
+  ],
+  "batch_schema_fields": [
+    {
+      "name": "loan_id",
+      "type": "categorical",
+      "required": false,
+      "model_input": false,
+      "description": "Unique loan or application identifier used for tracking and exports.",
+      "aliases": [
+        "loan id",
+        "application_id",
+        "application id",
+        "appNo",
+        "guaranteeAppId",
+        "lgNo",
+        "_id.$oid"
+      ]
+    },
+    {
+      "name": "bank_risk_level",
+      "type": "categorical",
+      "required": false,
+      "model_input": false,
+      "description": "Optional bank-assigned risk level used for comparison only.",
+      "aliases": [
+        "riskLevel",
+        "risk level",
+        "bank risk level"
+      ]
+    },
+    {
+      "name": "borrower_type",
+      "type": "categorical",
+      "required": true,
+      "description": "Primary borrower type, such as individual or company.",
+      "aliases": [
+        "typeMainBorrower",
+        "borrower type",
+        "main borrower type"
+      ]
+    },
+    {
+      "name": "guarantee_product",
+      "type": "categorical",
+      "required": true,
+      "description": "Guarantee product or scheme code.",
+      "aliases": [
+        "acronym",
+        "guarantee product",
+        "product code"
+      ]
+    },
+    {
+      "name": "currency",
+      "type": "categorical",
+      "required": true,
+      "description": "Loan currency.",
+      "aliases": [
+        "currency"
+      ]
+    },
+    {
+      "name": "loan_amount",
+      "type": "numeric",
+      "required": true,
+      "description": "Approved loan amount.",
+      "aliases": [
+        "loanAmount",
+        "loan amount"
+      ]
+    },
+    {
+      "name": "guarantee_amount",
+      "type": "numeric",
+      "required": true,
+      "description": "Guaranteed amount.",
+      "aliases": [
+        "guaranteeRequestInformation.totalGuaranteeAmount",
+        "guarantee amount",
+        "total guarantee amount"
+      ]
+    },
+    {
+      "name": "guarantee_ratio",
+      "type": "numeric",
+      "required": true,
+      "description": "Guarantee coverage ratio at approval time.",
+      "aliases": [
+        "guaranteeRequestInformation.guaranteeRatio",
+        "guarantee ratio"
+      ]
+    },
+    {
+      "name": "guarantee_tenure_months",
+      "type": "numeric",
+      "required": true,
+      "description": "Guarantee tenure in months.",
+      "aliases": [
+        "guaranteeRequestInformation.guaranteeTenureMonths",
+        "guarantee tenure months"
+      ]
+    },
+    {
+      "name": "annual_turnover",
+      "type": "numeric",
+      "required": true,
+      "description": "Reported annual turnover or turnover band code.",
+      "aliases": [
+        "business.annualTurnover",
+        "annual turnover"
+      ]
+    },
+    {
+      "name": "total_asset",
+      "type": "numeric",
+      "required": true,
+      "description": "Reported total asset amount or asset band code.",
+      "aliases": [
+        "business.totalAsset",
+        "total asset",
+        "total assets"
+      ]
+    },
+    {
+      "name": "staff_count",
+      "type": "numeric",
+      "required": true,
+      "description": "Number of full-time staff.",
+      "aliases": [
+        "business.numberOfFulltimeStaff",
+        "staff count",
+        "fulltime staff",
+        "full_time_staff"
+      ]
+    },
+    {
+      "name": "business_sector",
+      "type": "categorical",
+      "required": true,
+      "description": "Primary business sector.",
+      "aliases": [
+        "business.businessSector",
+        "business sector"
+      ]
+    },
+    {
+      "name": "business_type",
+      "type": "categorical",
+      "required": true,
+      "description": "Borrower business type or size class.",
+      "aliases": [
+        "business.typeOfBusiness",
+        "business type",
+        "business size",
+        "business_size"
+      ]
+    },
+    {
+      "name": "borrower_gender",
+      "type": "categorical",
+      "required": false,
+      "description": "Primary borrower gender.",
+      "aliases": [
+        "first_borrower_gender",
+        "borrower gender",
+        "genderOwnBiz"
+      ]
+    },
+    {
+      "name": "borrower_score",
+      "type": "numeric",
+      "required": false,
+      "description": "Primary borrower score or rating.",
+      "aliases": [
+        "first_borrower_score",
+        "borrower score"
+      ]
+    },
+    {
+      "name": "related_interest_rate",
+      "type": "numeric",
+      "required": false,
+      "description": "Interest rate for the related or reference facility at decision time, if available.",
+      "aliases": [
+        "avg_interest_rate",
+        "related interest rate",
+        "interest rate"
+      ]
+    },
+    {
+      "name": "related_loan_tenure_months",
+      "type": "numeric",
+      "required": false,
+      "description": "Tenure in months for the related or reference facility.",
+      "aliases": [
+        "avg_loan_tenure",
+        "related loan tenure months",
+        "loan tenure"
+      ]
+    },
+    {
+      "name": "related_loan_amount",
+      "type": "numeric",
+      "required": false,
+      "description": "Amount for the related or reference facility.",
+      "aliases": [
+        "avg_nested_loan_amount",
+        "related loan amount"
+      ]
+    },
+    {
+      "name": "loan_duration_days",
+      "type": "numeric",
+      "required": false,
+      "description": "Total contractual duration in days.",
+      "aliases": [
+        "loan duration days",
+        "loan_duration",
+        "loan_duration_day"
+      ]
+    },
+    {
+      "name": "created_to_issued_days",
+      "type": "numeric",
+      "required": false,
+      "description": "Days between application creation and issuance.",
+      "aliases": [
+        "created_to_issued_days"
+      ]
+    },
+    {
+      "name": "issued_to_effective_days",
+      "type": "numeric",
+      "required": false,
+      "description": "Days between issuance and effective date.",
+      "aliases": [
+        "issued_to_effective_days"
+      ]
+    },
+    {
+      "name": "effective_to_maturity_days",
+      "type": "numeric",
+      "required": false,
+      "description": "Days between effective date and maturity date.",
+      "aliases": [
+        "effective_to_maturity_days"
+      ]
+    },
+    {
+      "name": "business_constituency",
+      "type": "categorical",
+      "required": false,
+      "description": "Borrower business constituency.",
+      "aliases": [
+        "business.businessConstituency",
+        "business constituency"
+      ]
+    },
+    {
+      "name": "business_negative_list_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the borrower is in a business negative list.",
+      "aliases": [
+        "business.businessInNegativeList",
+        "business negative list"
+      ]
+    },
+    {
+      "name": "business_type_code",
+      "type": "categorical",
+      "required": false,
+      "description": "Underlying business type code from the source system.",
+      "aliases": [
+        "business.type",
+        "business type code"
+      ]
+    },
+    {
+      "name": "sector_other_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Sector-other flag from the source system.",
+      "aliases": [
+        "sectorOther",
+        "sector other"
+      ]
+    },
+    {
+      "name": "sector_industry_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Sector-industry flag from the source system.",
+      "aliases": [
+        "sectorIndustry",
+        "sector industry"
+      ]
+    },
+    {
+      "name": "sector_agriculture_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Sector-agriculture flag from the source system.",
+      "aliases": [
+        "sectorAgriculture",
+        "sector agriculture"
+      ]
+    },
+    {
+      "name": "sector_fee_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Sector-fee flag from the source system.",
+      "aliases": [
+        "sectorFee",
+        "sector fee"
+      ]
+    },
+    {
+      "name": "sgbl_large_firm_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Large-firm segment flag.",
+      "aliases": [
+        "sgblLargeFirm",
+        "large firm flag"
+      ]
+    },
+    {
+      "name": "sgbl_sme_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "SME segment flag.",
+      "aliases": [
+        "sgblSme",
+        "sme flag"
+      ]
+    },
+    {
+      "name": "sgbl_current_app_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Current-application flag from the source system.",
+      "aliases": [
+        "sgblCurrentApp",
+        "current app flag"
+      ]
+    },
+    {
+      "name": "max_loan_amount_current_app",
+      "type": "numeric",
+      "required": false,
+      "description": "Maximum loan amount associated with the current application context.",
+      "aliases": [
+        "maxLoanAmountCurrentApp",
+        "max loan amount current app"
+      ]
+    },
+    {
+      "name": "num_borrowers",
+      "type": "numeric",
+      "required": false,
+      "description": "Number of borrowers linked to the application.",
+      "aliases": [
+        "num_borrowers",
+        "borrower count"
+      ]
+    },
+    {
+      "name": "num_loans",
+      "type": "numeric",
+      "required": false,
+      "description": "Number of related or nested loans found in the source record.",
+      "aliases": [
+        "num_loans",
+        "loan count"
+      ]
+    },
+    {
+      "name": "avg_borrower_score",
+      "type": "numeric",
+      "required": false,
+      "description": "Average borrower score across linked borrowers.",
+      "aliases": [
+        "avg_borrower_score",
+        "average borrower score"
+      ]
+    },
+    {
+      "name": "max_borrower_score",
+      "type": "numeric",
+      "required": false,
+      "description": "Maximum borrower score across linked borrowers.",
+      "aliases": [
+        "max_borrower_score",
+        "maximum borrower score"
+      ]
+    },
+    {
+      "name": "min_borrower_score",
+      "type": "numeric",
+      "required": false,
+      "description": "Minimum borrower score across linked borrowers.",
+      "aliases": [
+        "min_borrower_score",
+        "minimum borrower score"
+      ]
+    },
+    {
+      "name": "max_interest_rate",
+      "type": "numeric",
+      "required": false,
+      "description": "Maximum interest rate found across linked loans.",
+      "aliases": [
+        "max_interest_rate",
+        "maximum interest rate"
+      ]
+    },
+    {
+      "name": "max_loan_tenure",
+      "type": "numeric",
+      "required": false,
+      "description": "Maximum tenor found across linked loans.",
+      "aliases": [
+        "max_loan_tenure",
+        "maximum loan tenure"
+      ]
+    },
+    {
+      "name": "max_nested_loan_amount",
+      "type": "numeric",
+      "required": false,
+      "description": "Maximum amount found across linked loans.",
+      "aliases": [
+        "max_nested_loan_amount",
+        "maximum nested loan amount"
+      ]
+    },
+    {
+      "name": "security_type_count",
+      "type": "numeric",
+      "required": false,
+      "description": "Number of security or collateral types attached to the application.",
+      "aliases": [
+        "security_type_count",
+        "security count",
+        "collateral type count"
+      ]
+    },
+    {
+      "name": "cif_id_count",
+      "type": "numeric",
+      "required": false,
+      "description": "Number of CIF identifiers attached to the application.",
+      "aliases": [
+        "cif_id_count",
+        "cif count"
+      ]
+    }
+  ],
+  "batch_model_input_columns": [
+    "borrower_type",
+    "guarantee_product",
+    "currency",
+    "loan_amount",
+    "guarantee_amount",
+    "guarantee_ratio",
+    "guarantee_tenure_months",
+    "annual_turnover",
+    "total_asset",
+    "staff_count",
+    "business_sector",
+    "business_type",
+    "borrower_gender",
+    "borrower_score",
+    "related_interest_rate",
+    "related_loan_tenure_months",
+    "related_loan_amount",
+    "loan_duration_days",
+    "created_to_issued_days",
+    "issued_to_effective_days",
+    "effective_to_maturity_days",
+    "business_constituency",
+    "business_negative_list_flag",
+    "business_type_code",
+    "sector_other_flag",
+    "sector_industry_flag",
+    "sector_agriculture_flag",
+    "sector_fee_flag",
+    "sgbl_large_firm_flag",
+    "sgbl_sme_flag",
+    "sgbl_current_app_flag",
+    "max_loan_amount_current_app",
+    "num_borrowers",
+    "num_loans",
+    "avg_borrower_score",
+    "max_borrower_score",
+    "min_borrower_score",
+    "max_interest_rate",
+    "max_loan_tenure",
+    "max_nested_loan_amount",
+    "security_type_count",
+    "cif_id_count"
+  ],
+  "batch_reference_columns": [
+    "loan_id",
+    "bank_risk_level"
+  ],
+  "feature_columns": [
+    "business_sector",
+    "loan_amount",
+    "guarantee_amount",
+    "borrower_score",
+    "related_interest_rate",
+    "loan_duration_days",
+    "effective_to_maturity_days",
+    "guarantee_ratio",
+    "business_profile_segment",
+    "product_sector_segment",
+    "amount_to_contract_days_ratio",
+    "guarantee_tenure_months",
+    "guarantee_tenure_bucket",
+    "annual_turnover_code",
+    "total_asset_code",
+    "amount_to_tenure_ratio",
+    "business_type",
+    "guarantee_product",
+    "guarantee_gap_amount",
+    "loan_per_staff",
+    "business_constituency",
+    "guarantee_coverage_gap_pct",
+    "borrower_score_bucket"
+  ],
+  "categorical_columns": [
+    "business_sector",
+    "business_profile_segment",
+    "product_sector_segment",
+    "guarantee_tenure_bucket",
+    "business_type",
+    "guarantee_product",
+    "business_constituency",
+    "borrower_score_bucket"
+  ],
+  "numeric_columns": [
+    "loan_amount",
+    "guarantee_amount",
+    "borrower_score",
+    "related_interest_rate",
+    "loan_duration_days",
+    "effective_to_maturity_days",
+    "guarantee_ratio",
+    "amount_to_contract_days_ratio",
+    "guarantee_tenure_months",
+    "annual_turnover_code",
+    "total_asset_code",
+    "amount_to_tenure_ratio",
+    "guarantee_gap_amount",
+    "loan_per_staff",
+    "guarantee_coverage_gap_pct"
+  ],
+  "preprocessing_artifact": "risk_preprocessing_pipeline.joblib",
+  "runtime_versions": {
+    "python": "3.13.9",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.2",
+    "pandas": "2.3.3",
+    "numpy": "2.3.5"
+  }
+}

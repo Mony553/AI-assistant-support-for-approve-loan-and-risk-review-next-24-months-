@@ -1,0 +1,1512 @@
+{
+  "categorical_columns": [
+    "business_sector",
+    "business_profile_segment",
+    "product_sector_segment",
+    "guarantee_tenure_bucket",
+    "business_type",
+    "guarantee_product",
+    "business_constituency",
+    "borrower_score_bucket"
+  ],
+  "numeric_columns": [
+    "loan_amount",
+    "guarantee_amount",
+    "borrower_score",
+    "related_interest_rate",
+    "loan_duration_days",
+    "effective_to_maturity_days",
+    "guarantee_ratio",
+    "amount_to_contract_days_ratio",
+    "guarantee_tenure_months",
+    "annual_turnover_code",
+    "total_asset_code",
+    "amount_to_tenure_ratio",
+    "guarantee_gap_amount",
+    "loan_per_staff",
+    "guarantee_coverage_gap_pct"
+  ],
+  "all_columns": [
+    "business_sector",
+    "loan_amount",
+    "guarantee_amount",
+    "borrower_score",
+    "related_interest_rate",
+    "loan_duration_days",
+    "effective_to_maturity_days",
+    "guarantee_ratio",
+    "business_profile_segment",
+    "product_sector_segment",
+    "amount_to_contract_days_ratio",
+    "guarantee_tenure_months",
+    "guarantee_tenure_bucket",
+    "annual_turnover_code",
+    "total_asset_code",
+    "amount_to_tenure_ratio",
+    "business_type",
+    "guarantee_product",
+    "guarantee_gap_amount",
+    "loan_per_staff",
+    "business_constituency",
+    "guarantee_coverage_gap_pct",
+    "borrower_score_bucket"
+  ],
+  "candidate_columns": [
+    "borrower_type",
+    "guarantee_product",
+    "currency",
+    "business_sector",
+    "business_type",
+    "borrower_gender",
+    "business_constituency",
+    "business_type_code",
+    "loan_amount",
+    "guarantee_amount",
+    "guarantee_ratio_pct",
+    "guarantee_tenure_months",
+    "annual_turnover_code",
+    "total_asset_code",
+    "staff_count",
+    "borrower_score",
+    "related_interest_rate",
+    "loan_duration_days",
+    "effective_to_maturity_days",
+    "guarantee_ratio",
+    "guarantee_gap_amount",
+    "loan_per_staff",
+    "amount_to_tenure_ratio",
+    "amount_to_contract_days_ratio",
+    "guarantee_coverage_gap_pct",
+    "annual_turnover_band",
+    "total_asset_band",
+    "staff_bucket",
+    "borrower_score_bucket",
+    "guarantee_ratio_bucket",
+    "guarantee_tenure_bucket",
+    "contract_days_bucket",
+    "loan_size_bucket",
+    "borrower_currency_segment",
+    "business_profile_segment",
+    "product_sector_segment",
+    "borrower_sector_segment",
+    "currency_sector_segment",
+    "amount_to_tenure_ratio_outlier_flag"
+  ],
+  "best_model": "lightgbm",
+  "model_type": "loan_analytics_classifier",
+  "training_status": "diagnostic_only",
+  "selected_target": {
+    "name": "claimed_vs_not_claimed",
+    "task_kind": "binary",
+    "source_column": "status",
+    "classes": [
+      "not_claimed",
+      "claimed"
+    ],
+    "positive_label": "claimed",
+    "adverse_labels": [
+      "claimed"
+    ],
+    "description": "Binary claim classification derived from `status`.",
+    "class_distribution": {
+      "0": 74979,
+      "1": 25021
+    }
+  },
+  "selection_metric": "balanced_accuracy_macro_f1_roc_auc_recall_with_guardrails",
+  "batch_schema_fields": [
+    {
+      "name": "loan_id",
+      "type": "categorical",
+      "required": false,
+      "model_input": false,
+      "description": "Unique loan or application identifier used for tracking and exports.",
+      "aliases": [
+        "loan id",
+        "application_id",
+        "application id",
+        "appNo",
+        "guaranteeAppId",
+        "lgNo",
+        "_id.$oid"
+      ]
+    },
+    {
+      "name": "bank_risk_level",
+      "type": "categorical",
+      "required": false,
+      "model_input": false,
+      "description": "Optional bank-assigned risk level used for comparison only.",
+      "aliases": [
+        "riskLevel",
+        "risk level",
+        "bank risk level"
+      ]
+    },
+    {
+      "name": "borrower_type",
+      "type": "categorical",
+      "required": true,
+      "description": "Primary borrower type, such as individual or company.",
+      "aliases": [
+        "typeMainBorrower",
+        "borrower type",
+        "main borrower type"
+      ]
+    },
+    {
+      "name": "guarantee_product",
+      "type": "categorical",
+      "required": true,
+      "description": "Guarantee product or scheme code.",
+      "aliases": [
+        "acronym",
+        "guarantee product",
+        "product code"
+      ]
+    },
+    {
+      "name": "currency",
+      "type": "categorical",
+      "required": true,
+      "description": "Loan currency.",
+      "aliases": [
+        "currency"
+      ]
+    },
+    {
+      "name": "loan_amount",
+      "type": "numeric",
+      "required": true,
+      "description": "Approved loan amount.",
+      "aliases": [
+        "loanAmount",
+        "loan amount"
+      ]
+    },
+    {
+      "name": "guarantee_amount",
+      "type": "numeric",
+      "required": true,
+      "description": "Guaranteed amount.",
+      "aliases": [
+        "guaranteeRequestInformation.totalGuaranteeAmount",
+        "guarantee amount",
+        "total guarantee amount"
+      ]
+    },
+    {
+      "name": "guarantee_ratio",
+      "type": "numeric",
+      "required": true,
+      "description": "Guarantee coverage ratio at approval time.",
+      "aliases": [
+        "guaranteeRequestInformation.guaranteeRatio",
+        "guarantee ratio"
+      ]
+    },
+    {
+      "name": "guarantee_tenure_months",
+      "type": "numeric",
+      "required": true,
+      "description": "Guarantee tenure in months.",
+      "aliases": [
+        "guaranteeRequestInformation.guaranteeTenureMonths",
+        "guarantee tenure months"
+      ]
+    },
+    {
+      "name": "annual_turnover",
+      "type": "numeric",
+      "required": true,
+      "description": "Reported annual turnover or turnover band code.",
+      "aliases": [
+        "business.annualTurnover",
+        "annual turnover"
+      ]
+    },
+    {
+      "name": "total_asset",
+      "type": "numeric",
+      "required": true,
+      "description": "Reported total asset amount or asset band code.",
+      "aliases": [
+        "business.totalAsset",
+        "total asset",
+        "total assets"
+      ]
+    },
+    {
+      "name": "staff_count",
+      "type": "numeric",
+      "required": true,
+      "description": "Number of full-time staff.",
+      "aliases": [
+        "business.numberOfFulltimeStaff",
+        "staff count",
+        "fulltime staff",
+        "full_time_staff"
+      ]
+    },
+    {
+      "name": "business_sector",
+      "type": "categorical",
+      "required": true,
+      "description": "Primary business sector.",
+      "aliases": [
+        "business.businessSector",
+        "business sector"
+      ]
+    },
+    {
+      "name": "business_type",
+      "type": "categorical",
+      "required": true,
+      "description": "Borrower business type or size class.",
+      "aliases": [
+        "business.typeOfBusiness",
+        "business type",
+        "business size",
+        "business_size"
+      ]
+    },
+    {
+      "name": "borrower_gender",
+      "type": "categorical",
+      "required": false,
+      "description": "Primary borrower gender.",
+      "aliases": [
+        "first_borrower_gender",
+        "borrower gender",
+        "genderOwnBiz"
+      ]
+    },
+    {
+      "name": "borrower_score",
+      "type": "numeric",
+      "required": false,
+      "description": "Primary borrower score or rating.",
+      "aliases": [
+        "first_borrower_score",
+        "borrower score"
+      ]
+    },
+    {
+      "name": "related_interest_rate",
+      "type": "numeric",
+      "required": false,
+      "description": "Interest rate for the related or reference facility at decision time, if available.",
+      "aliases": [
+        "avg_interest_rate",
+        "related interest rate",
+        "interest rate"
+      ]
+    },
+    {
+      "name": "related_loan_tenure_months",
+      "type": "numeric",
+      "required": false,
+      "description": "Tenure in months for the related or reference facility.",
+      "aliases": [
+        "avg_loan_tenure",
+        "related loan tenure months",
+        "loan tenure"
+      ]
+    },
+    {
+      "name": "related_loan_amount",
+      "type": "numeric",
+      "required": false,
+      "description": "Amount for the related or reference facility.",
+      "aliases": [
+        "avg_nested_loan_amount",
+        "related loan amount"
+      ]
+    },
+    {
+      "name": "loan_duration_days",
+      "type": "numeric",
+      "required": false,
+      "description": "Total contractual duration in days.",
+      "aliases": [
+        "loan duration days",
+        "loan_duration",
+        "loan_duration_day"
+      ]
+    },
+    {
+      "name": "created_to_issued_days",
+      "type": "numeric",
+      "required": false,
+      "description": "Days between application creation and issuance.",
+      "aliases": [
+        "created_to_issued_days"
+      ]
+    },
+    {
+      "name": "issued_to_effective_days",
+      "type": "numeric",
+      "required": false,
+      "description": "Days between issuance and effective date.",
+      "aliases": [
+        "issued_to_effective_days"
+      ]
+    },
+    {
+      "name": "effective_to_maturity_days",
+      "type": "numeric",
+      "required": false,
+      "description": "Days between effective date and maturity date.",
+      "aliases": [
+        "effective_to_maturity_days"
+      ]
+    },
+    {
+      "name": "business_constituency",
+      "type": "categorical",
+      "required": false,
+      "description": "Borrower business constituency.",
+      "aliases": [
+        "business.businessConstituency",
+        "business constituency"
+      ]
+    },
+    {
+      "name": "business_negative_list_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the borrower is in a business negative list.",
+      "aliases": [
+        "business.businessInNegativeList",
+        "business negative list"
+      ]
+    },
+    {
+      "name": "business_type_code",
+      "type": "categorical",
+      "required": false,
+      "description": "Underlying business type code from the source system.",
+      "aliases": [
+        "business.type",
+        "business type code"
+      ]
+    },
+    {
+      "name": "sector_other_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Sector-other flag from the source system.",
+      "aliases": [
+        "sectorOther",
+        "sector other"
+      ]
+    },
+    {
+      "name": "sector_industry_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Sector-industry flag from the source system.",
+      "aliases": [
+        "sectorIndustry",
+        "sector industry"
+      ]
+    },
+    {
+      "name": "sector_agriculture_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Sector-agriculture flag from the source system.",
+      "aliases": [
+        "sectorAgriculture",
+        "sector agriculture"
+      ]
+    },
+    {
+      "name": "sector_fee_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Sector-fee flag from the source system.",
+      "aliases": [
+        "sectorFee",
+        "sector fee"
+      ]
+    },
+    {
+      "name": "sgbl_large_firm_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Large-firm segment flag.",
+      "aliases": [
+        "sgblLargeFirm",
+        "large firm flag"
+      ]
+    },
+    {
+      "name": "sgbl_sme_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "SME segment flag.",
+      "aliases": [
+        "sgblSme",
+        "sme flag"
+      ]
+    },
+    {
+      "name": "sgbl_current_app_flag",
+      "type": "boolean",
+      "required": false,
+      "description": "Current-application flag from the source system.",
+      "aliases": [
+        "sgblCurrentApp",
+        "current app flag"
+      ]
+    },
+    {
+      "name": "max_loan_amount_current_app",
+      "type": "numeric",
+      "required": false,
+      "description": "Maximum loan amount associated with the current application context.",
+      "aliases": [
+        "maxLoanAmountCurrentApp",
+        "max loan amount current app"
+      ]
+    },
+    {
+      "name": "num_borrowers",
+      "type": "numeric",
+      "required": false,
+      "description": "Number of borrowers linked to the application.",
+      "aliases": [
+        "num_borrowers",
+        "borrower count"
+      ]
+    },
+    {
+      "name": "num_loans",
+      "type": "numeric",
+      "required": false,
+      "description": "Number of related or nested loans found in the source record.",
+      "aliases": [
+        "num_loans",
+        "loan count"
+      ]
+    },
+    {
+      "name": "avg_borrower_score",
+      "type": "numeric",
+      "required": false,
+      "description": "Average borrower score across linked borrowers.",
+      "aliases": [
+        "avg_borrower_score",
+        "average borrower score"
+      ]
+    },
+    {
+      "name": "max_borrower_score",
+      "type": "numeric",
+      "required": false,
+      "description": "Maximum borrower score across linked borrowers.",
+      "aliases": [
+        "max_borrower_score",
+        "maximum borrower score"
+      ]
+    },
+    {
+      "name": "min_borrower_score",
+      "type": "numeric",
+      "required": false,
+      "description": "Minimum borrower score across linked borrowers.",
+      "aliases": [
+        "min_borrower_score",
+        "minimum borrower score"
+      ]
+    },
+    {
+      "name": "max_interest_rate",
+      "type": "numeric",
+      "required": false,
+      "description": "Maximum interest rate found across linked loans.",
+      "aliases": [
+        "max_interest_rate",
+        "maximum interest rate"
+      ]
+    },
+    {
+      "name": "max_loan_tenure",
+      "type": "numeric",
+      "required": false,
+      "description": "Maximum tenor found across linked loans.",
+      "aliases": [
+        "max_loan_tenure",
+        "maximum loan tenure"
+      ]
+    },
+    {
+      "name": "max_nested_loan_amount",
+      "type": "numeric",
+      "required": false,
+      "description": "Maximum amount found across linked loans.",
+      "aliases": [
+        "max_nested_loan_amount",
+        "maximum nested loan amount"
+      ]
+    },
+    {
+      "name": "security_type_count",
+      "type": "numeric",
+      "required": false,
+      "description": "Number of security or collateral types attached to the application.",
+      "aliases": [
+        "security_type_count",
+        "security count",
+        "collateral type count"
+      ]
+    },
+    {
+      "name": "cif_id_count",
+      "type": "numeric",
+      "required": false,
+      "description": "Number of CIF identifiers attached to the application.",
+      "aliases": [
+        "cif_id_count",
+        "cif count"
+      ]
+    }
+  ],
+  "batch_required_columns": [
+    "borrower_type",
+    "guarantee_product",
+    "currency",
+    "loan_amount",
+    "guarantee_amount",
+    "guarantee_ratio",
+    "guarantee_tenure_months",
+    "annual_turnover",
+    "total_asset",
+    "staff_count",
+    "business_sector",
+    "business_type"
+  ],
+  "batch_model_input_columns": [
+    "borrower_type",
+    "guarantee_product",
+    "currency",
+    "loan_amount",
+    "guarantee_amount",
+    "guarantee_ratio",
+    "guarantee_tenure_months",
+    "annual_turnover",
+    "total_asset",
+    "staff_count",
+    "business_sector",
+    "business_type",
+    "borrower_gender",
+    "borrower_score",
+    "related_interest_rate",
+    "related_loan_tenure_months",
+    "related_loan_amount",
+    "loan_duration_days",
+    "created_to_issued_days",
+    "issued_to_effective_days",
+    "effective_to_maturity_days",
+    "business_constituency",
+    "business_negative_list_flag",
+    "business_type_code",
+    "sector_other_flag",
+    "sector_industry_flag",
+    "sector_agriculture_flag",
+    "sector_fee_flag",
+    "sgbl_large_firm_flag",
+    "sgbl_sme_flag",
+    "sgbl_current_app_flag",
+    "max_loan_amount_current_app",
+    "num_borrowers",
+    "num_loans",
+    "avg_borrower_score",
+    "max_borrower_score",
+    "min_borrower_score",
+    "max_interest_rate",
+    "max_loan_tenure",
+    "max_nested_loan_amount",
+    "security_type_count",
+    "cif_id_count"
+  ],
+  "batch_reference_columns": [
+    "loan_id",
+    "bank_risk_level"
+  ],
+  "feature_pruning": {
+    "all_missing_columns": [
+      "sector_other_flag",
+      "sector_industry_flag",
+      "sector_agriculture_flag",
+      "sgbl_large_firm_flag",
+      "sgbl_sme_flag",
+      "sgbl_current_app_flag"
+    ],
+    "constant_columns": [
+      "created_to_issued_days",
+      "issued_to_effective_days",
+      "num_borrowers",
+      "num_loans",
+      "security_type_count",
+      "cif_id_count",
+      "business_negative_list_flag",
+      "sector_other_flag",
+      "sector_industry_flag",
+      "sector_agriculture_flag",
+      "sector_fee_flag",
+      "sgbl_large_firm_flag",
+      "sgbl_sme_flag",
+      "sgbl_current_app_flag",
+      "loan_to_max_current_app_ratio",
+      "related_loan_amount_ratio",
+      "nested_loan_headroom",
+      "loans_per_borrower",
+      "security_types_per_borrower",
+      "cif_ids_per_borrower",
+      "borrower_score_range",
+      "borrower_score_mean_gap",
+      "interest_rate_spread",
+      "multiple_borrower_flag",
+      "has_security_flag",
+      "multi_security_flag",
+      "linked_loan_count",
+      "linked_loan_flag",
+      "contract_complexity_score",
+      "contract_complexity_indicator",
+      "borrower_count_bucket",
+      "loan_relationship_bucket",
+      "security_type_bucket",
+      "cif_id_bucket",
+      "portfolio_complexity_segment",
+      "loan_amount_missing_flag",
+      "guarantee_amount_missing_flag",
+      "guarantee_tenure_months_missing_flag",
+      "borrower_score_missing_flag",
+      "related_interest_rate_missing_flag",
+      "related_loan_tenure_months_missing_flag",
+      "related_loan_amount_missing_flag",
+      "loan_duration_days_missing_flag",
+      "created_to_issued_days_missing_flag",
+      "issued_to_effective_days_missing_flag",
+      "effective_to_maturity_days_missing_flag",
+      "staff_count_missing_flag",
+      "num_borrowers_missing_flag",
+      "num_loans_missing_flag",
+      "security_type_count_missing_flag",
+      "loan_amount_outlier_flag",
+      "borrower_score_outlier_flag",
+      "guarantee_tenure_months_outlier_flag",
+      "effective_to_maturity_days_outlier_flag"
+    ],
+    "quasi_constant_columns": [
+      "guarantee_amount_outlier_flag"
+    ],
+    "duplicate_columns": [
+      "related_loan_tenure_months",
+      "related_loan_amount",
+      "max_loan_amount_current_app",
+      "avg_borrower_score",
+      "max_borrower_score",
+      "min_borrower_score",
+      "max_interest_rate",
+      "max_loan_tenure",
+      "max_nested_loan_amount",
+      "loan_amount_per_borrower",
+      "guarantee_to_related_loan_ratio"
+    ],
+    "dropped_columns": [
+      "sector_other_flag",
+      "sector_industry_flag",
+      "sector_agriculture_flag",
+      "sgbl_large_firm_flag",
+      "sgbl_sme_flag",
+      "sgbl_current_app_flag",
+      "created_to_issued_days",
+      "issued_to_effective_days",
+      "num_borrowers",
+      "num_loans",
+      "security_type_count",
+      "cif_id_count",
+      "business_negative_list_flag",
+      "sector_fee_flag",
+      "loan_to_max_current_app_ratio",
+      "related_loan_amount_ratio",
+      "nested_loan_headroom",
+      "loans_per_borrower",
+      "security_types_per_borrower",
+      "cif_ids_per_borrower",
+      "borrower_score_range",
+      "borrower_score_mean_gap",
+      "interest_rate_spread",
+      "multiple_borrower_flag",
+      "has_security_flag",
+      "multi_security_flag",
+      "linked_loan_count",
+      "linked_loan_flag",
+      "contract_complexity_score",
+      "contract_complexity_indicator",
+      "borrower_count_bucket",
+      "loan_relationship_bucket",
+      "security_type_bucket",
+      "cif_id_bucket",
+      "portfolio_complexity_segment",
+      "loan_amount_missing_flag",
+      "guarantee_amount_missing_flag",
+      "guarantee_tenure_months_missing_flag",
+      "borrower_score_missing_flag",
+      "related_interest_rate_missing_flag",
+      "related_loan_tenure_months_missing_flag",
+      "related_loan_amount_missing_flag",
+      "loan_duration_days_missing_flag",
+      "created_to_issued_days_missing_flag",
+      "issued_to_effective_days_missing_flag",
+      "effective_to_maturity_days_missing_flag",
+      "staff_count_missing_flag",
+      "num_borrowers_missing_flag",
+      "num_loans_missing_flag",
+      "security_type_count_missing_flag",
+      "loan_amount_outlier_flag",
+      "borrower_score_outlier_flag",
+      "guarantee_tenure_months_outlier_flag",
+      "effective_to_maturity_days_outlier_flag",
+      "guarantee_amount_outlier_flag",
+      "related_loan_tenure_months",
+      "related_loan_amount",
+      "max_loan_amount_current_app",
+      "avg_borrower_score",
+      "max_borrower_score",
+      "min_borrower_score",
+      "max_interest_rate",
+      "max_loan_tenure",
+      "max_nested_loan_amount",
+      "loan_amount_per_borrower",
+      "guarantee_to_related_loan_ratio"
+    ],
+    "selection_stage": "model_importance_retrain",
+    "selected_feature_columns": [
+      "business_sector",
+      "loan_amount",
+      "guarantee_amount",
+      "borrower_score",
+      "related_interest_rate",
+      "loan_duration_days",
+      "effective_to_maturity_days",
+      "guarantee_ratio",
+      "business_profile_segment",
+      "product_sector_segment",
+      "amount_to_contract_days_ratio",
+      "guarantee_tenure_months",
+      "guarantee_tenure_bucket",
+      "annual_turnover_code",
+      "total_asset_code",
+      "amount_to_tenure_ratio",
+      "business_type",
+      "guarantee_product",
+      "guarantee_gap_amount",
+      "loan_per_staff",
+      "business_constituency",
+      "guarantee_coverage_gap_pct",
+      "borrower_score_bucket"
+    ],
+    "initial_selected_model": "hist_gradient_boosting",
+    "initial_model_comparison": {
+      "baseline_most_frequent": {
+        "status": "evaluated",
+        "encoding": "onehot",
+        "cv_metrics": {
+          "accuracy": 0.25024999804895004,
+          "accuracy_std": 7.967026902490419e-05,
+          "balanced_accuracy": 0.5,
+          "balanced_accuracy_std": 0.0,
+          "f1_weighted": 0.10018006907745637,
+          "f1_weighted_std": 5.739994472341472e-05,
+          "f1_macro": 0.2001599635102219,
+          "f1_macro_std": 5.097029672688324e-05,
+          "precision_positive": 0.25024999804895004,
+          "precision_positive_std": 7.967026902490419e-05,
+          "recall_positive": 1.0,
+          "recall_positive_std": 0.0,
+          "f1_positive": 0.4003199270204438,
+          "f1_positive_std": 0.00010194059345376648,
+          "specificity": 0.0,
+          "specificity_std": 0.0,
+          "predicted_positive_rate": 1.0,
+          "predicted_positive_rate_std": 0.0,
+          "observed_positive_rate": 0.25024999804895004,
+          "observed_positive_rate_std": 7.967026902490419e-05,
+          "roc_auc": 0.5,
+          "roc_auc_std": 0.0,
+          "average_precision": 0.25024999804895004,
+          "average_precision_std": 7.967026902490419e-05
+        },
+        "train_metrics": {
+          "accuracy": 0.25021875,
+          "balanced_accuracy": 0.5,
+          "f1_weighted": 0.1001575489914265,
+          "f1_macro": 0.20013997550428675,
+          "precision_positive": 0.25021875,
+          "recall_positive": 1.0,
+          "f1_positive": 0.4002799510085735,
+          "specificity": 0.0,
+          "predicted_positive_rate": 1.0,
+          "observed_positive_rate": 0.25021875,
+          "roc_auc": 0.5,
+          "average_precision": 0.25021875,
+          "average_precision_lift": 1.0
+        },
+        "validation_metrics": {
+          "accuracy": 0.2501875,
+          "balanced_accuracy": 0.5,
+          "f1_weighted": 0.10013503599460082,
+          "f1_macro": 0.2001199820026996,
+          "precision_positive": 0.2501875,
+          "recall_positive": 1.0,
+          "f1_positive": 0.4002399640053992,
+          "specificity": 0.0,
+          "predicted_positive_rate": 1.0,
+          "observed_positive_rate": 0.2501875,
+          "roc_auc": 0.5,
+          "average_precision": 0.2501875,
+          "decision_threshold": -5e-324,
+          "average_precision_lift": 1.0
+        },
+        "decision_threshold": -5e-324,
+        "selection_guardrails": {
+          "eligible": false,
+          "failures": [
+            "balanced_accuracy_below_minimum",
+            "roc_auc_below_minimum",
+            "average_precision_not_above_base_rate"
+          ],
+          "average_precision_lift": 1.0
+        }
+      },
+      "logistic_regression": {
+        "status": "evaluated",
+        "encoding": "onehot",
+        "cv_metrics": {
+          "accuracy": 0.5164534092904617,
+          "accuracy_std": 0.18421101747980806,
+          "balanced_accuracy": 0.5071822414385118,
+          "balanced_accuracy_std": 0.0029702767782411035,
+          "f1_weighted": 0.46517451103948454,
+          "f1_weighted_std": 0.23798630107953442,
+          "f1_macro": 0.40852568884774404,
+          "f1_macro_std": 0.13334635256498628,
+          "precision_positive": 0.26362568480286613,
+          "precision_positive_std": 0.011913320467327558,
+          "recall_positive": 0.4886760739480447,
+          "recall_positive_std": 0.3599654798636711,
+          "f1_positive": 0.29514492441966095,
+          "f1_positive_std": 0.0847665270035044,
+          "specificity": 0.525688408928979,
+          "specificity_std": 0.3658347853598834,
+          "predicted_positive_rate": 0.477906017420052,
+          "predicted_positive_rate_std": 0.3643664150545654,
+          "observed_positive_rate": 0.25024999804895004,
+          "observed_positive_rate_std": 7.967026902490419e-05,
+          "roc_auc": 0.49296160992581445,
+          "roc_auc_std": 0.0031340416417068324,
+          "average_precision": 0.25066769047727705,
+          "average_precision_std": 0.0037464927458155536
+        },
+        "train_metrics": {
+          "accuracy": 0.324,
+          "balanced_accuracy": 0.5101338646027285,
+          "f1_weighted": 0.2741716693943824,
+          "f1_macro": 0.31449543638139277,
+          "precision_positive": 0.2546017794748028,
+          "recall_positive": 0.8827276133383289,
+          "f1_positive": 0.3952135987474838,
+          "specificity": 0.13754011586712792,
+          "predicted_positive_rate": 0.86753125,
+          "observed_positive_rate": 0.25021875,
+          "roc_auc": 0.5247774876847718,
+          "average_precision": 0.26428230327301305,
+          "average_precision_lift": 1.0562050336875757
+        },
+        "validation_metrics": {
+          "accuracy": 0.3188125,
+          "balanced_accuracy": 0.5034809893246899,
+          "f1_weighted": 0.2684341931549923,
+          "f1_macro": 0.30918337709903676,
+          "precision_positive": 0.2516923520092179,
+          "recall_positive": 0.873095178616038,
+          "f1_positive": 0.3907429146402817,
+          "specificity": 0.13386680003334167,
+          "predicted_positive_rate": 0.867875,
+          "observed_positive_rate": 0.2501875,
+          "roc_auc": 0.4951874366293297,
+          "average_precision": 0.24795661541441988,
+          "decision_threshold": 0.47650432959051053,
+          "average_precision_lift": 0.9910831492957077
+        },
+        "decision_threshold": 0.47650432959051053,
+        "selection_guardrails": {
+          "eligible": false,
+          "failures": [
+            "balanced_accuracy_below_minimum",
+            "roc_auc_below_minimum",
+            "average_precision_not_above_base_rate"
+          ],
+          "average_precision_lift": 0.9910831492957077
+        }
+      },
+      "random_forest": {
+        "status": "evaluated",
+        "encoding": "ordinal",
+        "cv_metrics": {
+          "accuracy": 0.5471146572645043,
+          "accuracy_std": 0.1507231864335735,
+          "balanced_accuracy": 0.5081003000379911,
+          "balanced_accuracy_std": 0.00399831501248639,
+          "f1_weighted": 0.5277521225368037,
+          "f1_weighted_std": 0.14442705728463226,
+          "f1_macro": 0.44500324112853235,
+          "f1_macro_std": 0.07077308529897569,
+          "precision_positive": 0.26551033523818784,
+          "precision_positive_std": 0.01144280667218138,
+          "recall_positive": 0.4299166895952773,
+          "recall_positive_std": 0.2969274554776588,
+          "f1_positive": 0.2792995712874009,
+          "f1_positive_std": 0.10218157789007427,
+          "specificity": 0.586283910480705,
+          "specificity_std": 0.30006872069713864,
+          "predicted_positive_rate": 0.41777083789896596,
+          "predicted_positive_rate_std": 0.2992649838931804,
+          "observed_positive_rate": 0.25024999804895004,
+          "observed_positive_rate_std": 7.967026902490419e-05,
+          "roc_auc": 0.4960784362066211,
+          "roc_auc_std": 0.009206116947800002,
+          "average_precision": 0.24855556323133818,
+          "average_precision_std": 0.006022086525609819
+        },
+        "train_metrics": {
+          "accuracy": 0.9910625,
+          "balanced_accuracy": 0.9940399283124244,
+          "f1_weighted": 0.9911141149792285,
+          "f1_macro": 0.9882290903010893,
+          "precision_positive": 0.9655130833232847,
+          "recall_positive": 1.0,
+          "f1_positive": 0.9824539877300613,
+          "specificity": 0.9880798566248489,
+          "predicted_positive_rate": 0.25915625,
+          "observed_positive_rate": 0.25021875,
+          "roc_auc": 1.0,
+          "average_precision": 1.0,
+          "average_precision_lift": 3.9965030598226554
+        },
+        "validation_metrics": {
+          "accuracy": 0.3115,
+          "balanced_accuracy": 0.5059289428902316,
+          "f1_weighted": 0.25065163021187853,
+          "f1_macro": 0.29845252133670586,
+          "precision_positive": 0.2526976514563792,
+          "recall_positive": 0.8950786909817636,
+          "f1_positive": 0.3941260587394126,
+          "specificity": 0.11677919479869968,
+          "predicted_positive_rate": 0.8861875,
+          "observed_positive_rate": 0.2501875,
+          "roc_auc": 0.5005365130940492,
+          "average_precision": 0.24847335663810946,
+          "decision_threshold": 0.237242451211629,
+          "average_precision_lift": 0.9931485651285914
+        },
+        "decision_threshold": 0.237242451211629,
+        "selection_guardrails": {
+          "eligible": false,
+          "failures": [
+            "balanced_accuracy_below_minimum",
+            "roc_auc_below_minimum",
+            "average_precision_not_above_base_rate"
+          ],
+          "average_precision_lift": 0.9931485651285914
+        }
+      },
+      "extra_trees": {
+        "status": "evaluated",
+        "encoding": "ordinal",
+        "cv_metrics": {
+          "accuracy": 0.41200120236236176,
+          "accuracy_std": 0.013680713821610237,
+          "balanced_accuracy": 0.5103634014230022,
+          "balanced_accuracy_std": 0.0011870951445907406,
+          "f1_weighted": 0.4266052140641649,
+          "f1_weighted_std": 0.019532437934820818,
+          "f1_macro": 0.40965737645578537,
+          "f1_macro_std": 0.012212711789352815,
+          "precision_positive": 0.2559025803015638,
+          "precision_positive_std": 0.0008044128779615598,
+          "recall_positive": 0.7072877418968418,
+          "recall_positive_std": 0.02384955315002787,
+          "f1_positive": 0.37572953626633643,
+          "f1_positive_std": 0.002439652721335002,
+          "specificity": 0.31343906094916263,
+          "specificity_std": 0.026223570617765844,
+          "predicted_positive_rate": 0.691747747732546,
+          "predicted_positive_rate_std": 0.025630088000377783,
+          "observed_positive_rate": 0.25024999804895004,
+          "observed_positive_rate_std": 7.967026902490419e-05,
+          "roc_auc": 0.5012043597047048,
+          "roc_auc_std": 0.004850355325923737,
+          "average_precision": 0.24900312605248623,
+          "average_precision_std": 0.004020375112400705
+        },
+        "train_metrics": {
+          "accuracy": 0.9973125,
+          "balanced_accuracy": 0.9982078106114283,
+          "f1_weighted": 0.9973172652167429,
+          "f1_macro": 0.9964314889975233,
+          "precision_positive": 0.9893735326825652,
+          "recall_positive": 1.0,
+          "f1_positive": 0.9946583850931677,
+          "specificity": 0.9964156212228567,
+          "predicted_positive_rate": 0.25290625,
+          "observed_positive_rate": 0.25021875,
+          "roc_auc": 1.0,
+          "average_precision": 1.0,
+          "average_precision_lift": 3.9965030598226554
+        },
+        "validation_metrics": {
+          "accuracy": 0.59425,
+          "balanced_accuracy": 0.5060450931702032,
+          "f1_weighted": 0.6092552983408771,
+          "f1_macro": 0.5025361213506887,
+          "precision_positive": 0.2572654573824849,
+          "recall_positive": 0.329502872845366,
+          "f1_positive": 0.2889375684556407,
+          "specificity": 0.6825873134950404,
+          "predicted_positive_rate": 0.3204375,
+          "observed_positive_rate": 0.2501875,
+          "roc_auc": 0.500453054807544,
+          "average_precision": 0.25060387664290534,
+          "decision_threshold": 0.3620089387821652,
+          "average_precision_lift": 1.001664258377838
+        },
+        "decision_threshold": 0.3620089387821652,
+        "selection_guardrails": {
+          "eligible": false,
+          "failures": [
+            "balanced_accuracy_below_minimum",
+            "roc_auc_below_minimum",
+            "average_precision_not_above_base_rate"
+          ],
+          "average_precision_lift": 1.001664258377838
+        }
+      },
+      "hist_gradient_boosting": {
+        "status": "evaluated",
+        "encoding": "ordinal",
+        "cv_metrics": {
+          "accuracy": 0.5171895468813633,
+          "accuracy_std": 0.10538435177749386,
+          "balanced_accuracy": 0.5100023791345356,
+          "balanced_accuracy_std": 0.002758187695506098,
+          "f1_weighted": 0.5281385091904792,
+          "f1_weighted_std": 0.09141299504770256,
+          "f1_macro": 0.4597874964992951,
+          "f1_macro_std": 0.042867699171007,
+          "precision_positive": 0.26150969156519255,
+          "precision_positive_std": 0.008031839634753879,
+          "recall_positive": 0.4955563416793476,
+          "recall_positive_std": 0.20543839750216403,
+          "f1_positive": 0.32292085294679324,
+          "f1_positive_std": 0.0584905198944328,
+          "specificity": 0.5244484165897235,
+          "specificity_std": 0.20911840566034964,
+          "predicted_positive_rate": 0.4805581915236406,
+          "predicted_positive_rate_std": 0.2081886749346212,
+          "observed_positive_rate": 0.25024999804895004,
+          "observed_positive_rate_std": 7.967026902490419e-05,
+          "roc_auc": 0.5009232126546606,
+          "roc_auc_std": 0.0037284623032367457,
+          "average_precision": 0.2519579987243712,
+          "average_precision_std": 0.0030207148447789077
+        },
+        "train_metrics": {
+          "accuracy": 0.572640625,
+          "balanced_accuracy": 0.5655828629318329,
+          "f1_weighted": 0.6008467558546243,
+          "f1_macro": 0.5313968971188484,
+          "precision_positive": 0.3045277423359426,
+          "recall_positive": 0.5514549768952167,
+          "f1_positive": 0.3923755359562793,
+          "specificity": 0.5797107489684491,
+          "predicted_positive_rate": 0.453109375,
+          "observed_positive_rate": 0.25021875,
+          "roc_auc": 0.6018093286138144,
+          "average_precision": 0.35467637704456834,
+          "average_precision_lift": 1.4174652261054312
+        },
+        "validation_metrics": {
+          "accuracy": 0.5291875,
+          "balanced_accuracy": 0.509017930225749,
+          "f1_weighted": 0.5603250614389155,
+          "f1_macro": 0.4844136048537706,
+          "precision_positive": 0.25762153254600384,
+          "recall_positive": 0.46864851361478893,
+          "f1_positive": 0.33247673903411606,
+          "specificity": 0.5493873468367092,
+          "predicted_positive_rate": 0.455125,
+          "observed_positive_rate": 0.2501875,
+          "roc_auc": 0.5069104835539386,
+          "average_precision": 0.25403708849114937,
+          "decision_threshold": 0.2505009834140087,
+          "average_precision_lift": 1.0153868138542068
+        },
+        "decision_threshold": 0.2505009834140087,
+        "selection_guardrails": {
+          "eligible": false,
+          "failures": [
+            "balanced_accuracy_below_minimum",
+            "roc_auc_below_minimum"
+          ],
+          "average_precision_lift": 1.0153868138542068
+        }
+      },
+      "xgboost": {
+        "status": "evaluated",
+        "encoding": "ordinal",
+        "cv_metrics": {
+          "accuracy": 0.4843053206385954,
+          "accuracy_std": 0.14907923278113244,
+          "balanced_accuracy": 0.5113920065282054,
+          "balanced_accuracy_std": 0.007634375277184265,
+          "f1_weighted": 0.4602755177065956,
+          "f1_weighted_std": 0.2094812799665472,
+          "f1_macro": 0.4201100746863504,
+          "f1_macro_std": 0.12610660466081935,
+          "precision_positive": 0.26241081708893066,
+          "precision_positive_std": 0.009133864426203892,
+          "recall_positive": 0.5655324023381568,
+          "recall_positive_std": 0.2770757076153765,
+          "f1_positive": 0.3396473984960171,
+          "f1_positive_std": 0.04082890877324091,
+          "specificity": 0.45725161071825404,
+          "specificity_std": 0.29123986259689266,
+          "predicted_positive_rate": 0.5484510503128793,
+          "predicted_positive_rate_std": 0.28768377833230646,
+          "observed_positive_rate": 0.25024999804895004,
+          "observed_positive_rate_std": 7.967026902490419e-05,
+          "roc_auc": 0.5000402904663711,
+          "roc_auc_std": 0.007859093498564442,
+          "average_precision": 0.2521957372339657,
+          "average_precision_std": 0.0060312106792117905
+        },
+        "train_metrics": {
+          "accuracy": 0.452765625,
+          "balanced_accuracy": 0.6291001919500573,
+          "f1_weighted": 0.44134822859936096,
+          "f1_macro": 0.4519446754547481,
+          "precision_positive": 0.3116540831896637,
+          "recall_positive": 0.9820781815911078,
+          "f1_positive": 0.4731561291875385,
+          "specificity": 0.2761222023090068,
+          "predicted_positive_rate": 0.788484375,
+          "observed_positive_rate": 0.25021875,
+          "roc_auc": 0.844479765082392,
+          "average_precision": 0.6891215657898605,
+          "average_precision_lift": 2.754076446268957
+        },
+        "validation_metrics": {
+          "accuracy": 0.343125,
+          "balanced_accuracy": 0.5081245121839207,
+          "f1_weighted": 0.31405820429312364,
+          "f1_macro": 0.3392708740935544,
+          "precision_positive": 0.2538769952341327,
+          "recall_positive": 0.8383712215838122,
+          "f1_positive": 0.38973406108465913,
+          "specificity": 0.17787780278402934,
+          "predicted_positive_rate": 0.8261875,
+          "observed_positive_rate": 0.2501875,
+          "roc_auc": 0.5064127635706079,
+          "average_precision": 0.2522779545166294,
+          "decision_threshold": 0.2044781893491745,
+          "average_precision_lift": 1.0083555514029652
+        },
+        "decision_threshold": 0.2044781893491745,
+        "selection_guardrails": {
+          "eligible": false,
+          "failures": [
+            "balanced_accuracy_below_minimum",
+            "roc_auc_below_minimum",
+            "average_precision_not_above_base_rate"
+          ],
+          "average_precision_lift": 1.0083555514029652
+        }
+      },
+      "lightgbm": {
+        "status": "evaluated",
+        "encoding": "ordinal",
+        "cv_metrics": {
+          "accuracy": 0.5507390167078543,
+          "accuracy_std": 0.12555720150547667,
+          "balanced_accuracy": 0.5120668266439968,
+          "balanced_accuracy_std": 0.007261034938388817,
+          "f1_weighted": 0.5467993332456774,
+          "f1_weighted_std": 0.0806266928832871,
+          "f1_macro": 0.45848200872584854,
+          "f1_macro_std": 0.018999874079094193,
+          "precision_positive": 0.27375756044198574,
+          "precision_positive_std": 0.020896499254178462,
+          "recall_positive": 0.4346156509760101,
+          "recall_positive_std": 0.2574858453874393,
+          "f1_positive": 0.2816553140835569,
+          "f1_positive_std": 0.1177018865312674,
+          "specificity": 0.5895180023119837,
+          "specificity_std": 0.253224987608597,
+          "predicted_positive_rate": 0.4165223534194922,
+          "predicted_positive_rate_std": 0.2542202363763198,
+          "observed_positive_rate": 0.25024999804895004,
+          "observed_positive_rate_std": 7.967026902490419e-05,
+          "roc_auc": 0.5056562990535595,
+          "roc_auc_std": 0.011314889242317485,
+          "average_precision": 0.2550546827821179,
+          "average_precision_std": 0.00749821908625537
+        },
+        "train_metrics": {
+          "accuracy": 0.88434375,
+          "balanced_accuracy": 0.9134911965992163,
+          "f1_weighted": 0.8898987223150641,
+          "f1_macro": 0.8625750954139516,
+          "precision_positive": 0.6912587723194457,
+          "recall_positive": 0.9718371425003123,
+          "f1_positive": 0.8078799833887044,
+          "specificity": 0.8551452506981203,
+          "predicted_positive_rate": 0.35178125,
+          "observed_positive_rate": 0.25021875,
+          "roc_auc": 0.9788865152381904,
+          "average_precision": 0.9429310761558444,
+          "average_precision_lift": 3.768426931058701
+        },
+        "validation_metrics": {
+          "accuracy": 0.5878125,
+          "balanced_accuracy": 0.5069957950808378,
+          "f1_weighted": 0.6052908745629288,
+          "f1_macro": 0.5020224885643678,
+          "precision_positive": 0.2580283793876027,
+          "recall_positive": 0.34524106919810144,
+          "f1_positive": 0.2953306977241158,
+          "specificity": 0.6687505209635742,
+          "predicted_positive_rate": 0.33475,
+          "observed_positive_rate": 0.2501875,
+          "roc_auc": 0.5045391375323222,
+          "average_precision": 0.25243292026901865,
+          "decision_threshold": 0.4926350911691758,
+          "average_precision_lift": 1.0089749498636769
+        },
+        "decision_threshold": 0.4926350911691758,
+        "selection_guardrails": {
+          "eligible": false,
+          "failures": [
+            "balanced_accuracy_below_minimum",
+            "roc_auc_below_minimum",
+            "average_precision_not_above_base_rate"
+          ],
+          "average_precision_lift": 1.0089749498636769
+        }
+      }
+    }
+  },
+  "preprocessing_summary": {
+    "categorical_columns": [
+      "business_sector",
+      "business_profile_segment",
+      "product_sector_segment",
+      "guarantee_tenure_bucket",
+      "business_type",
+      "guarantee_product",
+      "business_constituency",
+      "borrower_score_bucket"
+    ],
+    "numeric_columns": [
+      "loan_amount",
+      "guarantee_amount",
+      "borrower_score",
+      "related_interest_rate",
+      "loan_duration_days",
+      "effective_to_maturity_days",
+      "guarantee_ratio",
+      "amount_to_contract_days_ratio",
+      "guarantee_tenure_months",
+      "annual_turnover_code",
+      "total_asset_code",
+      "amount_to_tenure_ratio",
+      "guarantee_gap_amount",
+      "loan_per_staff",
+      "guarantee_coverage_gap_pct",
+      "guarantee_product__historical_risk_rate",
+      "guarantee_product__historical_support",
+      "business_sector__historical_risk_rate",
+      "business_sector__historical_support",
+      "business_type__historical_risk_rate",
+      "business_type__historical_support",
+      "business_constituency__historical_risk_rate",
+      "business_constituency__historical_support",
+      "borrower_score_bucket__historical_risk_rate",
+      "borrower_score_bucket__historical_support",
+      "business_profile_segment__historical_risk_rate",
+      "business_profile_segment__historical_support",
+      "product_sector_segment__historical_risk_rate",
+      "product_sector_segment__historical_support"
+    ],
+    "rare_category_threshold": {
+      "min_count": 100,
+      "min_frequency": 0.005
+    },
+    "numeric_transform_plan": {
+      "loan_amount": {
+        "clip_lower": 20714.0,
+        "clip_upper": 2938815431.3699994,
+        "signed_log": true,
+        "fill_value": 17.305151093165527
+      },
+      "guarantee_amount": {
+        "clip_lower": 13174.94,
+        "clip_upper": 2212211055.449999,
+        "signed_log": true,
+        "fill_value": 16.85992274321011
+      },
+      "borrower_score": {
+        "clip_lower": 0.0,
+        "clip_upper": 1189.0,
+        "signed_log": false,
+        "fill_value": 616.0
+      },
+      "related_interest_rate": {
+        "clip_lower": 5.09,
+        "clip_upper": 13.91,
+        "signed_log": false,
+        "fill_value": 9.49
+      },
+      "loan_duration_days": {
+        "clip_lower": 245.0,
+        "clip_upper": 2678.0,
+        "signed_log": false,
+        "fill_value": 1461.0
+      },
+      "effective_to_maturity_days": {
+        "clip_lower": 184.0,
+        "clip_upper": 2557.0,
+        "signed_log": false,
+        "fill_value": 1369.0
+      },
+      "guarantee_ratio": {
+        "clip_lower": 0.5,
+        "clip_upper": 0.8000018088203931,
+        "signed_log": false,
+        "fill_value": 0.6999726244189434
+      },
+      "amount_to_contract_days_ratio": {
+        "clip_lower": 15.297372210792846,
+        "clip_upper": 8428329.030196808,
+        "signed_log": true,
+        "fill_value": 9.974364476843135
+      },
+      "guarantee_tenure_months": {
+        "clip_lower": 4.0,
+        "clip_upper": 119.0,
+        "signed_log": false,
+        "fill_value": 61.0
+      },
+      "annual_turnover_code": {
+        "clip_lower": null,
+        "clip_upper": null,
+        "signed_log": false,
+        "fill_value": 3.0
+      },
+      "total_asset_code": {
+        "clip_lower": null,
+        "clip_upper": null,
+        "signed_log": false,
+        "fill_value": 3.0
+      },
+      "amount_to_tenure_ratio": {
+        "clip_lower": 336.6891543382647,
+        "clip_upper": 331295083.4557139,
+        "signed_log": true,
+        "fill_value": 13.068181540908908
+      },
+      "guarantee_gap_amount": {
+        "clip_lower": 6304.97,
+        "clip_upper": 1385846110.55,
+        "signed_log": true,
+        "fill_value": 16.137904505451196
+      },
+      "loan_per_staff": {
+        "clip_lower": 81.01447179398286,
+        "clip_upper": 153123686.18099925,
+        "signed_log": true,
+        "fill_value": 12.0351024190835
+      },
+      "guarantee_coverage_gap_pct": {
+        "clip_lower": 0.1999981911796069,
+        "clip_upper": 0.5,
+        "signed_log": false,
+        "fill_value": 0.30002737558105663
+      }
+    },
+    "risk_encoding": {
+      "enabled": true,
+      "global_rate": 0.2502125,
+      "source_columns": [
+        "guarantee_product",
+        "business_sector",
+        "business_type",
+        "business_constituency",
+        "borrower_score_bucket",
+        "business_profile_segment",
+        "product_sector_segment"
+      ],
+      "derived_columns": [
+        "guarantee_product__historical_risk_rate",
+        "guarantee_product__historical_support",
+        "business_sector__historical_risk_rate",
+        "business_sector__historical_support",
+        "business_type__historical_risk_rate",
+        "business_type__historical_support",
+        "business_constituency__historical_risk_rate",
+        "business_constituency__historical_support",
+        "borrower_score_bucket__historical_risk_rate",
+        "borrower_score_bucket__historical_support",
+        "business_profile_segment__historical_risk_rate",
+        "business_profile_segment__historical_support",
+        "product_sector_segment__historical_risk_rate",
+        "product_sector_segment__historical_support"
+      ],
+      "smoothing": 75.0
+    }
+  },
+  "base_feature_semantics": {
+    "banded_financial_columns": {
+      "annual_turnover": true,
+      "total_asset": true
+    },
+    "notes": [
+      "annual_turnover behaves like a low-cardinality ordinal code in this dataset, not a monetary amount.",
+      "total_asset behaves like a low-cardinality ordinal code in this dataset, not a monetary amount."
+    ]
+  },
+  "visualizations": {
+    "target_distribution": "/Users/apple/Desktop/loan_ml_project-1/reports/figures/analytics_target_distribution.png",
+    "missing_values": "/Users/apple/Desktop/loan_ml_project-1/reports/figures/analytics_missing_values.png",
+    "numeric_distributions": "/Users/apple/Desktop/loan_ml_project-1/reports/figures/analytics_numeric_distributions.png",
+    "correlation_heatmap": "/Users/apple/Desktop/loan_ml_project-1/reports/figures/analytics_correlation_heatmap.png",
+    "feature_importance": "/Users/apple/Desktop/loan_ml_project-1/reports/figures/analytics_feature_importance.png",
+    "cluster_summary": "/Users/apple/Desktop/loan_ml_project-1/reports/figures/analytics_cluster_summary.png",
+    "cluster_projection": "/Users/apple/Desktop/loan_ml_project-1/reports/figures/analytics_cluster_projection.png",
+    "anomaly_summary": "/Users/apple/Desktop/loan_ml_project-1/reports/figures/analytics_anomaly_summary.png",
+    "confusion_matrix": "/Users/apple/Desktop/loan_ml_project-1/reports/figures/risk_confusion_matrix.png",
+    "roc_curve": "/Users/apple/Desktop/loan_ml_project-1/reports/figures/analytics_roc_curve.png",
+    "precision_recall_curve": "/Users/apple/Desktop/loan_ml_project-1/reports/figures/analytics_precision_recall_curve.png"
+  },
+  "runtime_versions": {
+    "python": "3.13.9",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.2",
+    "pandas": "2.3.3",
+    "numpy": "2.3.5"
+  }
+}

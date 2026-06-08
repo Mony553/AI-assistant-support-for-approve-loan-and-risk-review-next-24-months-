@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-05-19T07:44:27+00:00",
+  "runtime_versions": {
+    "python": "3.13.9",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.2",
+    "pandas": "2.3.3",
+    "numpy": "2.3.5"
+  },
+  "artifacts": {
+    "status": {
+      "model_type": "direct_multiclass_business_status_classifier",
+      "best_model": "logistic_regression",
+      "files": [
+        "status_model.joblib",
+        "label_encoder.joblib",
+        "preprocessing_pipeline.joblib",
+        "feature_columns.json",
+        "schema.json",
+        "status_model_comparison.csv"
+      ],
+      "training_versions": {
+        "python": "3.13.9",
+        "scikit-learn": "1.7.2",
+        "joblib": "1.5.2",
+        "pandas": "2.3.3",
+        "numpy": "2.3.5"
+      },
+      "updated_at": "2026-04-24T10:27:33+00:00"
+    },
+    "claim": {
+      "model_type": "binary_review_risk_24m_classifier",
+      "best_model": "lightgbm",
+      "training_status": "ready_for_internal_use",
+      "files": [
+        "review_risk_24m_model.pkl",
+        "review_risk_24m_feature_columns.json",
+        "review_risk_24m_metrics.json",
+        "review_risk_24m_calibration_report.csv",
+        "claimed_risk_model.joblib",
+        "claimed_feature_columns.json",
+        "claimed_metrics.json",
+        "claimed_model_comparison.csv"
+      ],
+      "training_versions": {
+        "python": "3.13.9",
+        "scikit-learn": "1.7.2",
+        "joblib": "1.5.2",
+        "pandas": "2.3.3",
+        "numpy": "2.3.5"
+      },
+      "updated_at": "2026-05-19T07:44:27+00:00"
+    },
+    "risk": {
+      "model_type": "loan_analytics_classifier",
+      "best_model": "lightgbm",
+      "training_status": "diagnostic_only",
+      "files": [
+        "loan_risk_model.joblib",
+        "risk_preprocessing_pipeline.joblib",
+        "risk_feature_columns.json",
+        "risk_schema.json"
+      ],
+      "training_versions": {
+        "python": "3.13.9",
+        "scikit-learn": "1.7.2",
+        "joblib": "1.5.2",
+        "pandas": "2.3.3",
+        "numpy": "2.3.5"
+      },
+      "updated_at": "2026-04-22T03:25:31+00:00"
+    }
+  }
+}
