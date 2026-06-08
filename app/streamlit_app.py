@@ -6943,7 +6943,7 @@ if "single_prediction_result" not in st.session_state:
     st.session_state["single_prediction_result"] = None
     st.session_state["single_prediction_threshold"] = None
 
-PAGE_OPTIONS = ["Overview", "Single Review", "Batch Review", "Portfolio Review", "Reports & Insights"]
+PAGE_OPTIONS = ["Single Review", "Batch Review", "Portfolio Review", "Overview", "Reports & Insights"]
 
 render_page_header()
 
@@ -6964,7 +6964,7 @@ claim_backend_ready = bool(backend_health_report.get("artifacts", {}).get("claim
 dashboard_data_path = DATA_PROCESSED_PORTFOLIO if DATA_PROCESSED_PORTFOLIO.exists() else DATA_RAW
 dashboard_ready = dashboard_data_path.exists()
 
-if selected_page in {"Overview", "Portfolio Review"} and dashboard_ready:
+if selected_page == "Portfolio Review" and dashboard_ready:
     try:
         loading_placeholder = st.empty()
         with loading_placeholder.container():
@@ -6993,7 +6993,7 @@ if selected_page in {"Overview", "Portfolio Review"} and dashboard_ready:
 
 portfolio_summary = (
     build_portfolio_summary(dashboard_df, status_metrics, claim_metrics)
-    if selected_page in {"Overview", "Portfolio Review"} and dashboard_ready
+    if selected_page == "Portfolio Review" and dashboard_ready
     else None
 )
 
